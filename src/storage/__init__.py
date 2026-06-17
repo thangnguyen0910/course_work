@@ -1,0 +1,1 @@
+"""Storage layer: lakehouse I/O, partitioning, run metadata, data-quality gate"""

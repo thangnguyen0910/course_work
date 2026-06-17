@@ -1,0 +1,3 @@
+-r requirements.txt
+# Kafka client for the streaming producer/consumer (online feature path).
+kafka-python>=2.0.2

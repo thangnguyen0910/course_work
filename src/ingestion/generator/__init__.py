@@ -1,0 +1,1 @@
+"""Data generator for the project"""
