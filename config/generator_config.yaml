@@ -1,0 +1,82 @@
+random_seed: 42
+output_dir: "data"
+timezone: "UTC"
+
+n_users: 50
+n_ads: 800
+days_history: 14
+offline_interactions_per_day: 8000
+ad_popularity_zipf_s: 1.25
+geo_skew_top_countries:
+  - CN
+  - IN
+geo_skew_ratio: 0.55
+category_skew_ratio: 0.6
+user_activity_zipf_s: 1.10
+base_ctr: 0.04
+base_cvr: 0.08
+ctr_position_decay: 0.85
+base_events_per_min: 120
+burst_multiplier: 25
+burst_windows: ["12:00-12:20", "20:00-20:30"]
+stream_start_time: "11:50"
+stream_minutes: 120
+stream_feature_window_in_minutes: 60
+
+# Streaming transport for the online feature path: "file" (batch JSONL) or "kafka"
+stream_source: file
+
+kafka:
+  bootstrap_servers: localhost:9092
+  topic: ad-events
+  consumer_group: ad-feature-consumer
+  auto_offset_reset: earliest
+
+late_arrival_rate: 0.12
+late_delay_min_max: [2, 45]
+
+missing_value_rate: 0.05
+inconsistent_format_rate: 0.03
+duplicate_rate_stream: 0.015
+duplicate_rate_offline: 0.02
+schema_change_after_days: 7
+
+drift_enabled: true
+drift_start_after_days: 9
+drift_mode: "gradual"
+drift_ctr_decay: true
+drift_category_shift: true,
+drift_new_device: true
+
+ctr_decay_target_ratio: 0.65
+category_shift:
+  shopping: 0.18
+  gaming: 0.27
+  finance: 0.15
+  travel: 0.2
+  food: 0.12
+  other: 0.08
+new_device_type: "smart_tv"
+new_device_target_share: 0.1
+
+# Gold layer engine: "pandas" (default) or "spark" (PySpark, needs Java 17+)
+gold_engine: pandas
+
+spark:
+  master: local[*]
+  app_name: ad_recommendation_gold
+
+clickhouse:
+  enabled: true
+  host: localhost
+  port: 8123
+  user: default
+  password: ""
+  database: ad_features
+
+datahub:
+  enabled: true
+  gms_url: http://localhost:8080
+  env: PROD
+  token: ""
+  fail_open: true   # if DataHub is down, pipeline still succeeds

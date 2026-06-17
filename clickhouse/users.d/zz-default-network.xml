@@ -1,0 +1,20 @@
+<clickhouse>
+  <!--
+    The official ClickHouse image ships a default-user.xml that restricts the
+    `default` user to localhost (::1 / 127.0.0.1). That blocks connections from
+    the host through the published port. This override re-opens the default user
+    to all networks so local dev tools / the pipeline can connect with the empty
+    password configured in config/generator_config.yaml.
+
+    `replace="replace"` makes this <networks> block override the image's one.
+    For LOCAL DEVELOPMENT ONLY — do not use an open, password-less default user
+    in a real deployment.
+  -->
+  <users>
+    <default>
+      <networks replace="replace">
+        <ip>::/0</ip>
+      </networks>
+    </default>
+  </users>
+</clickhouse>
